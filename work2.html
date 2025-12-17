@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout with Pictures and Descriptions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #333;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+
+        /* Main Content Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Layout for left image with right description */
+        .left-image-container {
+            display: flex;
+            margin-bottom: 3rem;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .left-image-container img {
+            flex: 1;
+            max-width: 500px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .left-description {
+            flex: 1;
+        }
+
+        /* Middle image with description below */
+        .middle-container {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .middle-image {
+            max-width: 600px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .middle-description {
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            color: #555;
+        }
+
+        /* Right image with left description */
+        .right-image-container {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .right-image-container img {
+            flex: 1;
+            max-width: 500px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .right-description {
+            flex: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .left-image-container,
+            .right-image-container {
+                flex-direction: column;
+            }
+            
+            .middle-image {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">MyLogo</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left image with right description -->
+        <div id="left" class="left-image-container">
+            <a href="#middle"><img src="4.png" alt="Left Image 1"></a>
+            <div class="left-description">
+                <h2>Left Image Description</h2>
+                <p>This is the description for the left image. It provides information about what you're seeing in the picture above.</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+        </div>
+
+        <!-- Middle image with description below -->
+        <div id="middle" class="middle-container">
+            <a href="#left"><img src="5.png" alt="Middle Image" class="middle-image"></a>
+            <div class="middle-description">
+                <h2>Middle Image Description</h2>
+                <p>This is the description for the middle image. It appears below the image as requested.</p>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2023 My Website. All rights reserved.</p>
+        <p>Contact us at: info@mywebsite.com</p>
+        <p>Follow us on social media for updates</p>
+    </footer>
+</body>
+</html>
